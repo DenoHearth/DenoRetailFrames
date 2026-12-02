@@ -1,6 +1,6 @@
 -- Deno Retail Frames for WoW: Forever (interface 16001).
 -- Forever's player and target frames are the retail frames with the same art (byte for byte,
--- checked 2026-10-18), only re-laid out by Blizzard_UnitFrame/Camelot: the level in a small
+-- checked 2026-10-18), only re-laid out by Blizzard_UnitFrame/[Game]: the level in a small
 -- circle, the name centred, a shorter health bar. This puts the retail layout back, with the
 -- values from Blizzard_UnitFrame/Mainline. Blizzard's own frames stay: clicks, menus and
 -- Edit Mode are untouched. Everything goes through hooksecurefunc, nothing is replaced.
@@ -103,7 +103,7 @@ end
 
 -- The rest glow (gold), the combat glow (red, both StatusTexture) and the aggro flash (FrameFlash) wear the
 -- target's InCombat art mirrored (ART below). On the target frame that art sits at CENTER 0,2 of the frame
--- art (TargetFrame.xml, Mainline); Camelot puts the player's at CENTER 0,0 and TOPLEFT 17,-14, places
+-- art (TargetFrame.xml, Mainline); Forever puts the player's at CENTER 0,0 and TOPLEFT 17,-14, places
 -- made for its own art, so the glows stood out left of the ring (his report, 2026-11-08: "doesn't fit").
 -- Blizzard re-anchors them each time the frame art changes, so this runs after it.
 local function PlayerGlows()
@@ -117,7 +117,7 @@ local function PlayerGlows()
 		flash:SetPoint("CENTER", art, "CENTER", 0, 2)
 		status:SetPoint("CENTER", art, "CENTER", 0, 2)
 	else
-		-- vehicle or class resource art: Camelot's own places (Camelot/PlayerFrame.lua)
+		-- vehicle or class resource art: Forever's own places ([Game]/PlayerFrame.lua)
 		flash:SetPoint("CENTER", container, "CENTER", 0, 0)
 		status:SetPoint("TOPLEFT", container, "TOPLEFT", 17, -14)
 	end
@@ -156,7 +156,7 @@ local function TargetText(frame)
 	name:SetPoint("TOPLEFT", rep, "TOPRIGHT", -128, -1)
 
 	-- Level and skull stay in Forever's small circle at the bottom right, centred as
-	-- Blizzard_UnitFrame/Camelot/TargetFrame.lua does (his ask 2026-11-11: the circle was empty).
+	-- Blizzard_UnitFrame/[Game]/TargetFrame.lua does (his ask 2026-11-11: the circle was empty).
 	local circle = main.LevelBackgroundCircle
 	if circle then
 		level:ClearAllPoints()
@@ -236,8 +236,8 @@ local function HookTarget(frame)
 	local skull = content and content.TargetFrameContentContextual and content.TargetFrameContentContextual.HighLevelTexture
 	-- 0.10.7 (his picture 2026-11-19: level 46 mob, target circle showed "27" over the skull while
 	-- the nameplate said 46): CheckLevel uses UnitEffectiveLevel, which is -1 for a mob ten or more
-	-- levels above, so it hid the text and showed the skull; then Camelot's CheckBattlePet calls
-	-- LevelText:SetShown(true) (Camelot/TargetFrame.lua), bringing back the previous target's text.
+	-- levels above, so it hid the text and showed the skull; then Forever's CheckBattlePet calls
+	-- LevelText:SetShown(true) ([Game]/TargetFrame.lua), bringing back the previous target's text.
 	-- Now the real level from UnitLevel (as the nameplate reads it) is written in the circle, the
 	-- skull only for a corpse or a level the game will not tell at all.
 	if level and skull then
@@ -308,7 +308,7 @@ local ART = {
 	-- A rare's frame is its own atlas, and the dragon round the portrait is a second texture
 	-- (BossPortraitFrameTexture). Both were left on Forever's c60 art, whose square box and wings do
 	-- not fit the retail layout. Retail art from UiTextureAtlasMember (build 70450); the dragons sit on
-	-- file 4703662 (512x512) at retail's own spots (Mainline TargetFrameUtils), not Camelot's.
+	-- file 4703662 (512x512) at retail's own spots (Mainline TargetFrameUtils), not Forever's.
 	["ui-hud-unitframe-target-rare-portraiton"] = { 1, 385, 587, 721, w = 192, h = 67 },
 	["ui-hud-unitframe-target-portraiton-boss-rare-silver-winged"] = { 1, 161, 325, 483, file = 4703662, fw = 512, fh = 512, w = 80, h = 79, x = -11, y = -8 },
 	["ui-hud-unitframe-target-portraiton-boss-rare-silver"] = { 1, 161, 325, 483, file = 4703662, fw = 512, fh = 512, w = 80, h = 79, x = -11, y = -8 },

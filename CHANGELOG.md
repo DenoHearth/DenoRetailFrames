@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.10.8 — 2026-12-02
+- Code comments only: the game is called Forever everywhere in the source now. Nothing changes in game.
+
 ## v0.10.7 — 2026-11-19
 - Target/focus frame: mobs ten or more levels above you now show their real level in the circle (as the nameplate does) instead of the previous target's level drawn over a skull. The skull is kept for corpses and levels the game hides.
 
